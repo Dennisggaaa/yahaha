@@ -21,7 +21,7 @@ class MainActivity : Activity() {
         val root=android.widget.FrameLayout(this)
         surface=GLSurfaceView(this).apply {
             setEGLContextClientVersion(3)
-            renderer=GameRenderer(Locomotion()).also { this@MainActivity.renderer=it }
+            this@MainActivity.renderer=GameRenderer(Locomotion())
             setRenderer(this@MainActivity.renderer)
             renderMode=GLSurfaceView.RENDERMODE_CONTINUOUSLY
             setOnTouchListener { _, event ->
